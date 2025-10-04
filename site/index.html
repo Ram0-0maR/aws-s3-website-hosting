@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choix de Filière</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import and application */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        /* Style for inputs and selects */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db; /* border-gray-300 */
+            border-radius: 0.5rem; /* rounded-lg */
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus {
+            border-color: #2563eb; /* indigo-600 */
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.5); /* ring-blue-500/50 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Content Container -->
+    <div class="p-4 w-full max-w-lg">
+        <!-- Form Card -->
+        <div class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl border border-gray-100">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Choix de Filière</h1>
+            <p class="text-gray-500 mb-6">Veuillez remplir vos informations et votre choix de spécialité.</p>
+
+            <form id="filiereForm" onsubmit="handleSubmit(event)">
+
+                <!-- Name and Last Name Group -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+                        <input type="text" id="name" name="name" required class="form-input">
+                    </div>
+                    <div>
+                        <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">Nom de Famille</label>
+                        <input type="text" id="lastName" name="lastName" required class="form-input">
+                    </div>
+                </div>
+
+                <!-- Origin (Passerelle/ENSAJ) -->
+                <div class="mb-6">
+                    <label for="origin" class="block text-sm font-medium text-gray-700 mb-1">Provenance</label>
+                    <select id="origin" name="origin" required class="form-input appearance-none bg-white">
+                        <option value="" disabled selected>Sélectionnez votre origine</option>
+                        <option value="passerelle">Passerelle (Étudiant Externe)</option>
+                        <option value="ensaj">ENSAJ (Étudiant Interne)</option>
+                    </select>
+                </div>
+
+                <!-- Desired Filiére/Major -->
+                <div class="mb-8">
+                    <label for="filiere" class="block text-sm font-medium text-gray-700 mb-1">Filière Désirée</label>
+                    <select id="filiere" name="filiere" required class="form-input appearance-none bg-white">
+                        <option value="" disabled selected>Sélectionnez une filière</option>
+                        <option value="2ite">2ITE (Ingénierie Informatique et Technologies Émergentes)</option>
+                        <option value="ccn">CCN (Cyber-sécurité et Cloud Networking)</option>
+                        <option value="gee">GEE (Génie Électrique et Énergétique)</option>
+                        <option value="isic">ISIC (Ingénierie des Systèmes Industriels et de Contrôle)</option>
+                        <option value="gi">GI (Génie Industriel)</option>
+                        <option value="gc">GC (Génie Civil)</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-500/50">
+                    Soumettre le Choix
+                </button>
+            </form>
+
+            <!-- Submission Message Area -->
+            <div id="messageBox" class="mt-6 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 rounded-lg hidden" role="alert">
+                <!-- Message content will be inserted here -->
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Simple function to handle form submission without using alert().
+         */
+        function handleSubmit(event) {
+            // Prevent the default form submission behavior (page reload)
+            event.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const lastName = document.getElementById('lastName').value;
+            const origin = document.getElementById('origin').value;
+            const filiere = document.getElementById('filiere').value;
+
+            // Prepare the submission message
+            const messageBox = document.getElementById('messageBox');
+            messageBox.innerHTML = `
+                <p class="font-bold">Soumission Réussie !</p>
+                <p>Merci ${name} ${lastName}. Votre choix de filière (${filiere}) 
+                à partir de ${origin} a été enregistré.</p>
+            `;
+
+            // Display the message box
+            messageBox.classList.remove('hidden');
+
+            // You would typically send this data to a backend server here.
+            console.log('Form Submitted:', { name, lastName, origin, filiere });
+            
+            // Optionally, reset the form after a short delay
+            setTimeout(() => {
+                document.getElementById('filiereForm').reset();
+                messageBox.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
